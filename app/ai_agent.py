@@ -7,11 +7,6 @@ from typing import List, Dict, Tuple
 
 import google.generativeai as genai
 
-# Optional: Integrate langgraph or crewAI in future for multi-step reasoning
-
-# ----------------------------------------------------------------------------
-# Configuration
-# ----------------------------------------------------------------------------
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
@@ -34,9 +29,6 @@ SUPPORTED_LANGUAGES = {
     ".php": "php",
 }
 
-# ----------------------------------------------------------------------------
-# Utility Functions
-# ----------------------------------------------------------------------------
 def detect_language(filename: str) -> str:
     for ext, lang in SUPPORTED_LANGUAGES.items():
         if filename.endswith(ext):
@@ -59,9 +51,6 @@ Filename: {filename}
 {code_snippet}
 ```"""
 
-# ----------------------------------------------------------------------------
-# Core Analysis Function
-# ----------------------------------------------------------------------------
 async def analyze_code_file(filename: str, code: str) -> List[Dict]:
     """
     Analyze a code file using Gemini and return a list of issues.
@@ -112,9 +101,6 @@ async def analyze_code_file(filename: str, code: str) -> List[Dict]:
     logger.error(f"[FAIL] Exhausted retries for {filename}")
     return []
 
-# ----------------------------------------------------------------------------
-# Simplified Agent Implementation
-# ----------------------------------------------------------------------------
 def analyze_files(filename_code_list: List[Dict[str, str]]) -> List[Dict]:
     """
     Orchestrate analysis for a list of code files.
