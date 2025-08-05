@@ -1,3 +1,5 @@
+# worker.py
 from app.celery_app import celery_app
 
-# This file is used to run the worker via: celery -A worker.celery_worker worker --loglevel=info
+# Optional: autodiscover tasks if using `@shared_task`
+# celery_app.autodiscover_tasks()

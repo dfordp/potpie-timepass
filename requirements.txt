@@ -5,3 +5,5 @@ redis
 python-dotenv
 httpx
 requests
+google-generativeai
+pydantic-settings
